@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sonora Music</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%237062df'/%3E%3Cpath d='M24 43V20l20-5v25' fill='none' stroke='white' stroke-width='5'/%3E%3Ccircle cx='19' cy='43' r='7' fill='white'/%3E%3Ccircle cx='39' cy='40' r='7' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="phone-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <header class="topbar">
+        <button class="icon-button menu-button" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+        <div class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.2V6.8l9-2.1v11.1" /><circle cx="6.8" cy="18.2" r="2.2"/><circle cx="15.8" cy="15.8" r="2.2"/></svg>
+          </span>
+          <span>Sonora</span>
+        </div>
+        <button class="avatar" aria-label="Profile">
+          <span>AM</span>
+        </button>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">GOOD MORNING</p>
+          <h1>Find your <em>rhythm</em></h1>
+        </div>
+        <button class="icon-button notification" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+      </section>
+
+      <form class="search-panel" role="search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+        <input class="music-search" type="search" placeholder="Search songs, artists, playlists" aria-label="Search available music" />
+        <span class="search-status" aria-live="polite">Search your playlists and library.</span>
+      </form>
+
+      <section class="featured" aria-label="Featured playlist">
+        <div class="featured-copy">
+          <span class="tag">ALBUM OF THE WEEK</span>
+          <h2>Midnight<br />Melodies</h2>
+          <p>Elijah Woods <span>•</span> 12 songs</p>
+        </div>
+        <div class="featured-art">
+          <div class="disc disc-back"></div>
+          <div class="featured-cover" role="img" aria-label="Midnight Melodies album artwork">
+            <span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <h3>Made for you</h3>
+          <button>See all</button>
+        </div>
+        <div class="playlist-row">
+          <article class="playlist-card" data-title="Dreamy Beats" data-artist="Soft indie mix">
+            <div class="card-art">
+              <div class="cover cover-dream"></div>
+              <button class="card-play" aria-label="Play Dreamy Beats">
+                <svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5Z"/></svg>
+              </button>
+            </div>
+            <h4>Dreamy Beats</h4>
+            <p>Soft indie mix</p>
+          </article>
+          <article class="playlist-card" data-title="Golden Hour" data-artist="Sunlit favorites">
+            <div class="card-art">
+              <div class="cover cover-golden"></div>
+              <button class="card-play" aria-label="Play Golden Hour">
+                <svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5Z"/></svg>
+              </button>
+            </div>
+            <h4>Golden Hour</h4>
+            <p>Sunlit favorites</p>
+          </article>
+          <article class="playlist-card" data-title="Night Drive" data-artist="Electric moods">
+            <div class="card-art">
+              <div class="cover cover-night"></div>
+              <button class="card-play" aria-label="Play Night Drive">
+                <svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5Z"/></svg>
+              </button>
+            </div>
+            <h4>Night Drive</h4>
+            <p>Electric moods</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section recent">
+        <div class="section-heading">
+          <h3>Latest in your library</h3>
+          <button class="add-music" type="button" aria-label="Add music files">+ Add music</button>
+        </div>
+        <p class="library-empty">Add your authorized audio files to play and download them here.</p>
+        <div class="track-list" aria-live="polite"></div>
+        <input id="music-files" class="sr-only" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.aiff,.aif,.alac,.dsf,.dff" multiple />
+      </section>
+
+      <section class="now-playing" aria-label="Now playing" hidden>
+        <div class="now-playing-cover" aria-hidden="true"></div>
+        <div class="now-playing-info">
+          <strong id="now-title">Nothing playing</strong>
+          <span id="now-artist">Choose a song to start</span>
+        </div>
+        <button class="player-toggle" type="button" aria-label="Play" aria-pressed="false">
+          <svg class="player-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z"/></svg>
+          <svg class="player-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h4v12H7zm6 0h4v12h-4Z"/></svg>
+        </button>
+        <label class="sr-only" for="track-progress">Track progress</label>
+        <input id="track-progress" class="track-progress" type="range" min="0" max="100" value="0" step="1" />
+      </section>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <span>Search</span>
+        </button>
+        <button class="nav-item" aria-label="Library">
+          <svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4v16M16 7v10M20 9v6"/></svg>
+          <span>Library</span>
+        </button>
+      </nav>
+    </main>
+
+    <audio id="audio-player" src="audio/ambient-loop.wav" preload="none" loop></audio>
+    <script src="script.js"></script>
+  </body>
+</html>
