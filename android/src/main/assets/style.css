@@ -93,6 +93,23 @@ button { font: inherit; }
 .menu-button span { height: 2px; border-radius: 2px; background: #4a5568; }
 .menu-button span:first-child { width: 17px; }
 .menu-button span:last-child { width: 11px; }
+.menu-popover {
+  position: absolute;
+  z-index: 8;
+  top: 66px;
+  left: 18px;
+  width: 164px;
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 14px;
+  background: rgba(247,249,253,.98);
+  box-shadow: 0 12px 24px rgba(58,70,94,.2);
+}
+.menu-popover[hidden] { display: none; }
+.menu-popover button { padding: 9px 10px; border: 0; border-radius: 9px; color: var(--ink); background: transparent; text-align: left; font-size: 10px; cursor: pointer; }
+.menu-popover button:hover { background: rgba(112,98,223,.1); }
 
 .brand {
   display: flex;
@@ -228,6 +245,7 @@ button { font: inherit; }
   box-shadow: 0 15px 28px rgba(100, 91, 179, 0.18), inset 0 1px 0 rgba(255,255,255,.25);
   color: white;
 }
+.featured[hidden], .section[hidden] { display: none; }
 
 .featured::after {
   content: "";
@@ -245,6 +263,8 @@ button { font: inherit; }
 .featured h2 { margin: 8px 0 9px; font-size: 20px; line-height: 1.05; letter-spacing: -.7px; }
 .featured p { margin: 0; font-size: 9px; opacity: .82; }
 .featured p span { padding: 0 3px; }
+.featured-action { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 5px 8px; border: 1px solid rgba(255,255,255,.55); border-radius: 10px; color: white; background: rgba(255,255,255,.16); font-size: 8px; cursor: pointer; }
+.featured-action svg { width: 10px; height: 10px; fill: currentColor; }
 
 .featured-art {
   position: absolute;
@@ -371,8 +391,9 @@ button { font: inherit; }
 .track-cover { width: 42px; height: 40px; border-radius: 9px; }
 .track-cover-one { background: linear-gradient(135deg, #d8bdd5 0 35%, #8b7aa9 36% 68%, #43496e 69%); }
 .track-cover-two { background: linear-gradient(135deg, #edbba7 0 30%, #a790b2 31% 65%, #58627e 66%); }
-.track-info h4 { margin: 0 0 2px; font-size: 10px; }
-.track-info p { margin: 0; color: var(--muted); font-size: 8px; }
+.track-info { min-width: 0; overflow: hidden; }
+.track-info h4 { overflow: hidden; margin: 0 0 2px; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.track-info p { overflow: hidden; margin: 0; color: var(--muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
 .track-time { color: #9da5b2; font-size: 8px; }
 .track-menu { border: 0; background: transparent; color: #9da5b2; font-size: 9px; letter-spacing: 1px; cursor: pointer; }
 .track-play { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; color: #6960c4; background: rgba(255,255,255,.8); cursor: pointer; }
@@ -407,6 +428,8 @@ button { font: inherit; }
 .player-toggle { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.9); border-radius: 50%; color: #6960c4; background: white; cursor: pointer; }
 .player-toggle svg { width: 16px; height: 16px; fill: currentColor; }
 .track-progress { position: absolute; left: 9px; right: 9px; bottom: 1px; width: calc(100% - 18px); height: 3px; margin: 0; accent-color: #786bd8; cursor: pointer; }
+.toast { position: absolute; z-index: 9; right: 28px; bottom: 164px; left: 28px; margin: 0; padding: 10px 12px; border: 1px solid rgba(255,255,255,.9); border-radius: 12px; color: var(--ink); background: rgba(248,249,253,.98); box-shadow: 0 8px 22px rgba(58,70,94,.16); font-size: 10px; text-align: center; }
+.toast[hidden] { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .bottom-nav {
@@ -463,4 +486,11 @@ button { font: inherit; }
   .bottom-nav { bottom: 8px; height: 58px; }
   .now-playing { bottom: 74px; }
   .online-results { bottom: 74px; }
+}
+
+@media (max-height: 600px) {
+  .featured { display: none; }
+  .track { height: 42px; }
+  .track-cover { height: 34px; }
+  .track-play { width: 26px; height: 26px; }
 }

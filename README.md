@@ -8,7 +8,7 @@ The fullscreen Android APK is version 1.0 and under 10 MB. [Download the APK](ht
 
 The APK supports Android 5.0+ (API 21+) and is debug-signed for direct installation; it is not intended for Play Store publishing. APKs cannot be installed on iPhones.
 
-Online search returns Internet Archive items with Creative Commons or public-domain licenses, includes source/license links, and advances to the next track automatically. No advertising is included.
+Online search returns Internet Archive items with Creative Commons or public-domain licenses, includes source/license links, and advances to the next track automatically. The Android app supports selecting multiple local files and saves online downloads through Android's download manager. No advertising is included.
 
 ## Use the web app
 
