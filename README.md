@@ -4,7 +4,7 @@ A compact glass-style music app for playing and searching your playlists and aut
 
 ## Download
 
-The Android APK is under 10 MB. Download it from the [latest release](https://github.com/syco2507-collab/sonora-music-app/releases/latest).
+The Android APK is under 10 MB. [Download the APK](https://github.com/syco2507-collab/sonora-music-app/raw/refs/heads/main/sonora-music.apk?download=1).
 
 The APK is debug-signed for direct installation; it is not intended for Play Store publishing.
 
