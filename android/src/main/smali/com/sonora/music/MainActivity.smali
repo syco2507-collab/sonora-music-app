@@ -30,6 +30,29 @@
     const-string v1, "file:///android_asset/index.html"
     invoke-virtual {v0, v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
     invoke-virtual {p0, v0}, Landroid/app/Activity;->setContentView(Landroid/view/View;)V
+    invoke-direct {p0}, Lcom/sonora/music/MainActivity;->applyImmersiveMode()V
+    return-void
+.end method
+
+.method private applyImmersiveMode()V
+    .locals 2
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v0
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+    const/16 v1, 0x1706
+    invoke-virtual {v0, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
+    return-void
+.end method
+
+.method public onWindowFocusChanged(Z)V
+    .locals 0
+
+    invoke-super {p0, p1}, Landroid/app/Activity;->onWindowFocusChanged(Z)V
+    if-eqz p1, :done
+    invoke-direct {p0}, Lcom/sonora/music/MainActivity;->applyImmersiveMode()V
+    :done
     return-void
 .end method
 

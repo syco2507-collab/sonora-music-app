@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Sonora Music</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%237062df'/%3E%3Cpath d='M24 43V20l20-5v25' fill='none' stroke='white' stroke-width='5'/%3E%3Ccircle cx='19' cy='43' r='7' fill='white'/%3E%3Ccircle cx='39' cy='40' r='7' fill='white'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="style.css" />
@@ -41,8 +41,18 @@
       <form class="search-panel" role="search" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
         <input class="music-search" type="search" placeholder="Search songs, artists, playlists" aria-label="Search available music" />
-        <span class="search-status" aria-live="polite">Search your playlists and library.</span>
+        <button class="search-submit" type="submit">Online</button>
+        <span class="search-status" aria-live="polite">Search playlists and your library, or tap Online.</span>
       </form>
+
+      <section class="online-results" aria-label="Licensed online music results" hidden>
+        <div class="online-heading">
+          <strong>Internet Archive · Creative Commons</strong>
+          <button class="online-close" type="button" aria-label="Close online results">×</button>
+        </div>
+        <p class="online-status" aria-live="polite"></p>
+        <div class="online-list"></div>
+      </section>
 
       <section class="featured" aria-label="Featured playlist">
         <div class="featured-copy">
@@ -137,7 +147,7 @@
       </nav>
     </main>
 
-    <audio id="audio-player" src="audio/ambient-loop.wav" preload="none" loop></audio>
+    <audio id="audio-player" src="audio/ambient-loop.wav" preload="none"></audio>
     <script src="script.js"></script>
   </body>
 </html>
